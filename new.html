@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>새 버전 여는 중</title></head>
+<body style="margin:0;min-height:90vh;display:grid;place-items:center;background:#f7e8ff;color:#43204f;font:24px sans-serif"><p>새 버전을 여는 중이에요…</p>
+<script>
+// 저장해 둔 옛 화면만 지운다. 놀이 기록(localStorage)은 그대로 둔다.
+(async()=>{
+ try{
+  for(const r of await navigator.serviceWorker?.getRegistrations()??[])if(r.scope===new URL('./',location.href).href)await r.unregister()
+  for(const k of await caches.keys())if(k.endsWith(new URL('./',location.href).href))await caches.delete(k)
+  await fetch('./index.html',{cache:'reload'});await fetch('./',{cache:'reload'})
+ }catch(e){console.warn(e)}
+ location.replace('./')
+})()
+</script></body></html>
